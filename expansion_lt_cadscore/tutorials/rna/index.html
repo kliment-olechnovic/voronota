@@ -111,34 +111,34 @@
 </ul>
 </nav>
 <h1 id="introduction">Introduction</h1>
-<p>In this short tutorial we show how to use <a href="https://www.voronota.com/expansion_lt_cadscore/">CAD-score-LT</a> to compare structural conformations of RNA.</p>
-<p>We will analyze two alternative conformations of monomeric RNA from the PDB entry <a href="https://www.rcsb.org/structure/8UO6">8UO6</a>.</p>
+<p>In this short tutorial, we demonstrate how to use <a href="https://www.voronota.com/expansion_lt_cadscore/">CAD-score-LT</a> to compare RNA conformations.</p>
+<p>We will analyze two alternative conformations of a monomeric RNA from PDB entry <a href="https://www.rcsb.org/structure/8UO6">8UO6</a>.</p>
 <h1 id="preparations">Preparations</h1>
 <h2 id="software">Software</h2>
-<p>We will use the command line CAD-score-LT app. Let us follow the <a href="https://www.voronota.com/expansion_lt_cadscore/#quickest-install-guide">quick install guide</a> and run the following commands:</p>
+<p>We will use the command-line version of CAD-score-LT. Following the <a href="https://www.voronota.com/expansion_lt_cadscore/#quickest-install-guide">quick install guide</a>, run the following commands:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="st">&#39;https://github.com/kliment-olechnovic/voronota/releases/download/v1.29.4816/cosmopolitan_cadscore-lt_v0.9.196.exe&#39;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> cosmopolitan_cadscore-lt_v0.9.196.exe cadscore-lt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x cadscore-lt</span></code></pre></div>
-<p>Now we have an executable <code>cadscore-lt</code>, lest us test that it works by requesting the help message:</p>
+<p>We now have a <code>cadscore-lt</code> executable. To check that it works, display the help message:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="at">--help</span></span></code></pre></div>
 <h2 id="data">Data</h2>
-<p>Let us sownload and unzip the two alternative conformations of monomeric RNA from the PDB entry <a href="https://www.rcsb.org/structure/8UO6">8UO6</a>:</p>
+<p>Download and decompress the structure files for the two alternative conformations of monomeric RNA from PDB entry <a href="https://www.rcsb.org/structure/8UO6">8UO6</a>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="st">&#39;https://files.rcsb.org/download/8UO6-assembly1.cif.gz&#39;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="st">&#39;https://files.rcsb.org/download/8UO6-assembly2.cif.gz&#39;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">gunzip</span> <span class="pp">*</span>.gz</span></code></pre></div>
-<p>Let us also download the reference sequence to use to ensure the consistent numbering of two conformations:</p>
+<p>Download the reference sequence as well to ensure consistent residue numbering across the two conformations:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> <span class="st">&#39;8UO6.fasta&#39;</span> <span class="st">&#39;https://www.rcsb.org/fasta/entry/8UO6&#39;</span></span></code></pre></div>
-<p>Now we have two structure files and a sequence file:</p>
+<p>We now have two structure files and one sequence file:</p>
 <pre><code>8UO6-assembly1.cif
 8UO6-assembly2.cif
 8UO6.fasta</code></pre>
-<p>The structures (aligned for visualization) look like this:</p>
+<p>The two structures, aligned for visualization, are shown below:</p>
 <figure>
 <img src="img_input_structures.png" alt="8UO6-assembly1 and 8UO6-assembly2" />
 <figcaption aria-hidden="true">8UO6-assembly1 and 8UO6-assembly2</figcaption>
 </figure>
 <h1 id="global-scoring">Global scoring</h1>
-<p>Let us first run a basic comparison, but also ensuring that the the residues are renumbered and chain renamed consistently according to the reference sequence and stoichiometry. First, let us set <code>8UO6-assembly1.cif</code> as a target and <code>8UO6-assembly2.cif</code> as model:</p>
+<p>We begin with a basic comparison, ensuring consistent residue numbering and chain naming based on the reference sequence and stoichiometry. For the first comparison, use <code>8UO6-assembly1.cif</code> as the target and <code>8UO6-assembly2.cif</code> as the model:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="dt">\</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-t</span> 8UO6-assembly1.cif <span class="at">-m</span> 8UO6-assembly2.cif <span class="dt">\</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--reference-sequences-file</span> 8UO6.fasta <span class="dt">\</span></span>
@@ -146,7 +146,7 @@
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div>
 <pre><code>target              model               t_id  m_id  residue_residue_cadscore  renaming_of_model_chains
 8UO6-assembly1.cif  8UO6-assembly2.cif  0     1     0.903171                  .</code></pre>
-<p>We can do all-vs-all bidirectional comparison by just providing multiple models and setting no target:</p>
+<p>To perform an all-vs-all comparison in both directions, provide multiple models without specifying a target:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="dt">\</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--models</span> 8UO6-assembly1.cif 8UO6-assembly2.cif <span class="dt">\</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--reference-sequences-file</span> 8UO6.fasta <span class="dt">\</span></span>
@@ -155,7 +155,7 @@
 <pre><code>target              model               t_id  m_id  residue_residue_cadscore  renaming_of_model_chains
 8UO6-assembly2.cif  8UO6-assembly1.cif  1     0     0.909675                  .
 8UO6-assembly1.cif  8UO6-assembly2.cif  0     1     0.903171                  .</code></pre>
-<p>We can enable atom-atom contact area comparison alongside the default residue-residue contact area comparison, and also add reporting of identity percentages between the atoms/residue/chains in inputs structures:</p>
+<p>We can also compare atom-atom contact areas in addition to the default residue-residue contact areas and report identity percentages for atoms, residues, and chains between the input structures:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="dt">\</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--models</span> 8UO6-assembly1.cif 8UO6-assembly2.cif <span class="dt">\</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scoring-levels</span> residue atom <span class="dt">\</span></span>
@@ -166,7 +166,7 @@
 <pre><code>target              model               t_id  m_id  residue_residue_cadscore  atom_atom_cadscore  renaming_of_model_chains  identity_of_residues  identity_of_atoms  identity_of_chains
 8UO6-assembly2.cif  8UO6-assembly1.cif  1     0     0.909675                  0.686335            .                         100                   100                100
 8UO6-assembly1.cif  8UO6-assembly2.cif  0     1     0.903171                  0.686517            .                         100                   100                100</code></pre>
-<p>We can also limit the assessment scope by providing a contract selection specified using the <a href="https://www.voronota.com/expansion_lt_cadscore/#filtering-selection-system">CAD-score-LT filtering (selection) system</a>. For example,lest us asses only contacts between base-pairs:</p>
+<p>We can restrict the scope of the assessment by selecting contacts using the <a href="https://www.voronota.com/expansion_lt_cadscore/#filtering-selection-system">CAD-score-LT filtering (selection) system</a>. For example, let us assess only contacts between base pairs:</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="dt">\</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--models</span> 8UO6-assembly1.cif 8UO6-assembly2.cif <span class="dt">\</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scoring-levels</span> residue atom <span class="dt">\</span></span>
@@ -178,10 +178,10 @@
 <pre><code>target              model               t_id  m_id  residue_residue_cadscore  atom_atom_cadscore  renaming_of_model_chains  identity_of_residues  identity_of_atoms  identity_of_chains
 8UO6-assembly1.cif  8UO6-assembly2.cif  0     1     0.886765                  0.670863            .                         100                   100                100
 8UO6-assembly2.cif  8UO6-assembly1.cif  1     0     0.873989                  0.662268            .                         100                   100                100</code></pre>
-<p>We can use additional options to:</p>
+<p>Additional options allow us to:</p>
 <ul>
-<li><p>save sequence alignments used to renumber the residues in structures before comparison;</p></li>
-<li><p>request creation of an output directory with details: list of all input files, chain renaming log, saved sequence alignments, global scores table, etc.</p></li>
+<li><p>save the sequence alignments used to renumber residues in the structures before comparison;</p></li>
+<li><p>create an output directory containing detailed results, including a list of all input files, a chain renaming log, the saved sequence alignments, and a table of global scores.</p></li>
 </ul>
 <div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="dt">\</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--models</span> 8UO6-assembly1.cif 8UO6-assembly2.cif <span class="dt">\</span></span>
@@ -194,8 +194,8 @@
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output-dir</span> <span class="st">&#39;./output_details&#39;</span> <span class="dt">\</span></span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div>
 <h1 id="basic-residue-level-local-scoring">Basic residue-level local scoring</h1>
-<p>Local scoring is requested by specifying a list of local scoring output formats (can include ‘table’, ‘pdb’, ‘mmcif’, ‘contactmap’, ‘graphics-pymol’, ‘graphics-chimera’) and a list of local scoring output levels (can include ‘atom’, ‘residue’, ‘chain’).</p>
-<p>Let us first generate some basic local scoring representations on residue level:</p>
+<p>To request local scoring, specify the desired output formats (any of <code>table</code>, <code>pdb</code>, <code>mmcif</code>, <code>contactmap</code>, <code>graphics-pymol</code>, and <code>graphics-chimera</code>) and output levels (any of <code>atom</code>, <code>residue</code>, and <code>chain</code>).</p>
+<p>First, let us generate basic residue-level local scoring results:</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="dt">\</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--models</span> 8UO6-assembly1.cif 8UO6-assembly2.cif <span class="dt">\</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scoring-levels</span> residue atom <span class="dt">\</span></span>
@@ -207,12 +207,12 @@
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--local-output-formats</span> table pdb <span class="dt">\</span></span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">--local-output-levels</span> residue <span class="dt">\</span></span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span></span></code></pre></div>
-<p>From the global scoring output we know the assigned target ids (<code>t_id</code>) and model ids (<code>m_id</code>) that are used in formin filenames of local scoring files:</p>
+<p>The global scoring output provides the assigned target IDs (<code>t_id</code>) and model IDs (<code>m_id</code>), which are used to construct the filenames of the local scoring results:</p>
 <pre><code>target              model               t_id  m_id  residue_residue_cadscore  atom_atom_cadscore  renaming_of_model_chains  identity_of_residues  identity_of_atoms  identity_of_chains
 8UO6-assembly1.cif  8UO6-assembly2.cif  0     1     0.886765                  0.670863            .                         100                   100                100
 8UO6-assembly2.cif  8UO6-assembly1.cif  1     0     0.873989                  0.662268            .                         100                   100                100</code></pre>
-<p>Then we can view the open/view the local scoring files for every done target-model comparison.</p>
-<p>Let us view the per-contact scores:</p>
+<p>Using these IDs, we can locate and inspect the local scoring files for each target-model comparison.</p>
+<p>Let us start with the per-contact scores:</p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;./output_with_local_scores_basic/local_scores/t0m1/t0m1_cadscores_residue_residue.tsv&quot;</span> <span class="dt">\</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span> <span class="dt">\</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="fu">head</span> <span class="at">-15</span></span></code></pre></div>
@@ -231,8 +231,8 @@ A          3         .          .          A          128       .          .    
 A          3         .          .          A          129       .          .          0.838701
 A          4         .          .          A          5         .          .          0.887438
 A          4         .          .          A          127       .          .          0.966201</code></pre>
-<p>The contacts with <code>cadscore</code> value of <code>-1</code> are those that are present in the model, but not present in the target, and therefore not assessed.</p>
-<p>Now let us view the local scores summarized per-residue:</p>
+<p>Contacts with a <code>cadscore</code> value of <code>-1</code> are present in the model but absent from the target and are therefore not assessed.</p>
+<p>Next, inspect the local scores summarized for each residue:</p>
 <div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;./output_with_local_scores_basic/local_scores/t0m1/t0m1_cadscores_residue_residue_summarized_per_residue.tsv&quot;</span> <span class="dt">\</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span> <span class="dt">\</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="fu">head</span> <span class="at">-20</span></span></code></pre></div>
@@ -256,29 +256,29 @@ A      16    .      .      -1
 A      18    .      .      0.961203
 A      19    .      .      0.978587
 A      20    .      .      0.85544</code></pre>
-<p>The residue with <code>cadscore</code> value of <code>-1</code> are those that are have contact areas in the model, but not in the target, and therefore not assessed.</p>
-<p>Now let us view the target structure colored by the local scores summarized per-residue. Let us open in in PyMol:</p>
+<p>Residues with a <code>cadscore</code> value of <code>-1</code> have contact areas in the model but not in the target and are therefore not assessed.</p>
+<p>We can now visualize the target structure colored according to the per-residue local scores. Open the corresponding PDB file in PyMOL:</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pymol</span> <span class="st">&quot;./output_with_local_scores_basic/local_scores/t0m1/t0m1_cadscores_residue_residue_summarized_per_residue_on_target.pdb&quot;</span></span></code></pre></div>
-<p>In PyMol, let us color it by b-factors that were assigned to be per-residue CAD-score values:</p>
+<p>In PyMOL, color the structure by its B-factors, which have been set to the per-residue CAD-score values:</p>
 <pre><code>spectrum b, red_white_blue, minimum=0, maximum=1</code></pre>
-<p>and get something like</p>
+<p>The resulting visualization should look similar to the following:</p>
 <figure>
 <img src="img_rr_on_target.png" alt="target structure colored by the local scores summarized per-residue" />
 <figcaption aria-hidden="true">target structure colored by the local scores summarized per-residue</figcaption>
 </figure>
-<p>Now let us view the model structure colored by the local scores summarized per-residue. Let us open in in PyMol:</p>
+<p>Similarly, we can visualize the model structure colored according to the per-residue local scores. Open the corresponding PDB file in PyMOL:</p>
 <div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pymol</span> <span class="st">&quot;./output_with_local_scores_basic/local_scores/t0m1/t0m1_cadscores_residue_residue_summarized_per_residue_on_model.pdb&quot;</span></span></code></pre></div>
-<p>In PyMol, let us color it by b-factors. As it is a model structure, some residues may not have been assesed - they are assigned occupancy of 0, let us color them in gray:</p>
+<p>In PyMOL, color the model structure by its B-factors. Some residues in the model may not have been assessed. These residues are assigned an occupancy of 0 and can be colored gray:</p>
 <pre><code>spectrum b, red_white_blue, minimum=0, maximum=1
 color gray, (q=0)</code></pre>
-<p>and get something like</p>
+<p>The resulting model visualization should look similar to the following:</p>
 <figure>
 <img src="img_rr_on_model.png" alt="model structure colored by the local scores summarized per-residue" />
 <figcaption aria-hidden="true">model structure colored by the local scores summarized per-residue</figcaption>
 </figure>
 <h1 id="focused-scoring">Focused scoring</h1>
-<p>From the basic residue-level local scoring results we can identify residue where it may be interesting to focus both global and local scoring.</p>
-<p>For example, let us focus on contacts involving the side-chains of residues from 78 to 84, and calculate atom-level local scores and visualizations:</p>
+<p>The basic residue-level local scoring results can help us identify residues of interest for more focused global and local scoring.</p>
+<p>For example, let us focus on contacts involving the side chains of residues 77 to 84, calculate atom-level local scores, and generate visualizations:</p>
 <div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./cadscore-lt</span> <span class="dt">\</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--models</span> 8UO6-assembly1.cif 8UO6-assembly2.cif <span class="dt">\</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scoring-levels</span> residue atom <span class="dt">\</span></span>
@@ -293,24 +293,24 @@ color gray, (q=0)</code></pre>
 <pre><code>target              model               t_id  m_id  residue_residue_cadscore  atom_atom_cadscore  renaming_of_model_chains  identity_of_residues  identity_of_atoms  identity_of_chains
 8UO6-assembly2.cif  8UO6-assembly1.cif  1     0     0.731091                  0.489552            .                         100                   100                100
 8UO6-assembly1.cif  8UO6-assembly2.cif  0     1     0.618974                  0.43155             .                         100                   100                100</code></pre>
-<p>Let us look at a target structure</p>
+<p>Open the target structure in PyMOL:</p>
 <div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pymol</span> output_with_local_scores_focused/local_scores/t0m1/t0m1_cadscores_atom_atom_summarized_per_atom_on_target.pdb</span></code></pre></div>
-<p>and color and show scored astoms in PyMol:</p>
+<p>Then color and display the scored atoms using the following PyMOL commands:</p>
 <pre><code>spectrum b, red_white_blue, minimum=0, maximum=1
 color gray, (q=0)
 hide cartoon
 show ribbon
 show sticks, byres (q&gt;0)</code></pre>
-<p>and get something like</p>
+<p>The resulting atom-level visualization should look similar to the following:</p>
 <figure>
 <img src="img_focused_atom_scores.png" alt="focused atom-level coloring of target structure" />
 <figcaption aria-hidden="true">focused atom-level coloring of target structure</figcaption>
 </figure>
-<p>Let us alsovisualize the relevant contacts and their per-contacts scores by running the relevant generated script</p>
+<p>We can also visualize the selected contacts and their individual scores by running the generated PyMOL script:</p>
 <div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pymol</span> <span class="dt">\</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  output_with_local_scores_focused/local_scores/t0m1/t0m1_cadscores_atom_atom_summarized_per_atom_on_target.pdb <span class="dt">\</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  output_with_local_scores_focused/local_scores/t0m1/t0m1_cadscores_atom_atom_on_target.py</span></code></pre></div>
-<p>and adjusting the atom display slightly:</p>
+<p>Then adjust the display of the atoms slightly:</p>
 <pre><code>color gray, (q=0)
 color green, (q&gt;0)
 hide cartoon
@@ -320,7 +320,7 @@ show sticks, byres (q&gt;0)</code></pre>
 <img src="img_focused_contact_scores.png" alt="focused colored atom-atom contacts on target structure" />
 <figcaption aria-hidden="true">focused colored atom-atom contacts on target structure</figcaption>
 </figure>
-<p>Finally, let us view the scores per atom-atom contacts:</p>
+<p>Finally, inspect the scores for individual atom-atom contacts:</p>
 <div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;./output_with_local_scores_focused/local_scores/t0m1/t0m1_cadscores_atom_atom.tsv&quot;</span> <span class="dt">\</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="ex">column</span> <span class="at">-t</span> <span class="dt">\</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="kw">|</span> <span class="fu">head</span> <span class="at">-15</span></span></code></pre></div>
