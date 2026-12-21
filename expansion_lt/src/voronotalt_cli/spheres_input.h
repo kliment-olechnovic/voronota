@@ -426,11 +426,6 @@ private:
 			}
 		}
 
-		if(map_of_chains_to_groups.size()<2)
-		{
-			groups.clear();
-		}
-
 		return static_cast<int>(map_of_chains_to_groups.size());
 	}
 

@@ -66,7 +66,7 @@ private:
 
 		bool empty() const noexcept
 		{
-			return (chains_yes.empty() && chains_no.empty() && rid_yes.empty() && rid_no.empty() && rnum_yes.empty()&& rnum_no.empty() && rname_yes.empty() && rname_no.empty() && aname_yes.empty() && aname_no.empty());
+			return (chains_yes.empty() && chains_no.empty() && rid_yes.empty() && rid_no.empty() && rnum_yes.empty()&& rnum_no.empty() && rname_yes.empty() && rname_no.empty() && aname_yes.empty() && aname_no.empty() && elem_yes.empty() && elem_no.empty());
 		}
 
 		bool match(const SphereLabeling::SphereLabel& v) const noexcept
@@ -92,7 +92,7 @@ private:
 				{
 					return false;
 				}
-				else if(!v.expanded_residue_id.rname.empty() && v.expanded_residue_id.rname!="." && !((rname_yes.empty() || rname_yes.count(v.expanded_residue_id.rname)>0) && (rname_no.empty() || rname_no.count(v.expanded_residue_id.rname)==0)))
+				else if(!((rname_yes.empty() || rname_yes.count(v.expanded_residue_id.rname)>0) && (rname_no.empty() || rname_no.count(v.expanded_residue_id.rname)==0)))
 				{
 					return false;
 				}
@@ -108,14 +108,14 @@ private:
 
 			if(!elem_yes.empty())
 			{
-				if(v.atom_name.empty())
+				if(v.atom_name.empty() && v.element.empty())
 				{
 					return false;
 				}
 				bool found=false;
 				for(std::set<std::string>::const_iterator it=elem_yes.begin();it!=elem_yes.end() && !found;++it)
 				{
-					found=(v.atom_name.rfind(*it, 0)==0);
+					found=(v.element.empty() ? (v.atom_name.rfind(*it, 0)==0) : (v.element==(*it)));
 				}
 				if(!found)
 				{
@@ -125,12 +125,12 @@ private:
 
 			if(!elem_no.empty())
 			{
-				if(!v.atom_name.empty())
+				if(!v.atom_name.empty() || !v.element.empty())
 				{
 					bool found=false;
 					for(std::set<std::string>::const_iterator it=elem_no.begin();it!=elem_no.end() && !found;++it)
 					{
-						found=(v.atom_name.rfind(*it, 0)==0);
+						found=(v.element.empty() ? (v.atom_name.rfind(*it, 0)==0) : (v.element==(*it)));
 					}
 					if(found)
 					{

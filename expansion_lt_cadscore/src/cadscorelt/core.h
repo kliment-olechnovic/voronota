@@ -790,6 +790,7 @@ public:
 					AtomBall new_ab=ab;
 					new_ab.id_atom.id_residue.id_chain.chain_name=cd.new_chain_name;
 					new_ab.id_atom.id_residue.residue_seq_number=jt->second;
+					new_ab.id_atom.id_residue.residue_icode.clear();
 					new_atom_balls.push_back(new_ab);
 				}
 			}
