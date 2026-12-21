@@ -28,7 +28,7 @@ public:
 			return default_radius;
 		}
 
-		const std::map<Descriptor, double>& mrd=initialized_radii_by_descriptors();
+		const std::map<Descriptor, double>& mrd=radii_by_descriptors();
 
 		for(int v=0;v<2;v++)
 		{
@@ -64,7 +64,7 @@ public:
 
 	static void clear_radius_value_rules() noexcept
 	{
-		radii_by_descriptors().clear();
+		radii_by_descriptors()=default_radii_by_descriptors();
 	}
 
 	static bool set_radius_value_rules(const std::string& input_string) noexcept
@@ -113,15 +113,16 @@ private:
 
 	static std::map<Descriptor, double>& radii_by_descriptors() noexcept
 	{
-		static std::map<Descriptor, double> map_of_radii_by_descriptors;
+		static std::map<Descriptor, double> map_of_radii_by_descriptors=default_radii_by_descriptors();
 		return map_of_radii_by_descriptors;
 	}
 
-	static std::map<Descriptor, double>& initialized_radii_by_descriptors() noexcept
+	static std::map<Descriptor, double>& default_radii_by_descriptors() noexcept
 	{
-		std::map<Descriptor, double>& mrd=radii_by_descriptors();
-		if(mrd.empty())
+		static std::map<Descriptor, double> map_of_radii_by_descriptors = []()
 		{
+			std::map<Descriptor, double> mrd;
+
 			mrd[Descriptor("*", "C*")]=1.80;
 			mrd[Descriptor("*", "N*")]=1.60;
 			mrd[Descriptor("*", "O*")]=1.50;
@@ -276,63 +277,66 @@ private:
 			mrd[Descriptor("V", "V")]=0.79;
 			mrd[Descriptor("ZN", "ZN")]=0.74;
 			mrd[Descriptor("ZR", "ZR")]=0.72;
-		}
-		return mrd;
+
+			return mrd;
+		}();
+
+		return map_of_radii_by_descriptors;
 	}
 
 	static bool read_config_line(const std::string& input, std::string& resName, std::string& name, double& radius_value) noexcept
 	{
-	    const std::string::size_type n=input.size();
-	    std::string::size_type start=0;
-	    std::string::size_type pos=0;
+		const std::string::size_type n=input.size();
+		std::string::size_type start=0;
+		std::string::size_type pos=0;
 
-	    while(pos<n && std::isspace(static_cast<unsigned char>(input[pos])))
-	    {
-	    	++pos;
-	    }
-	    if(pos>=n)
-	    {
-	        return false;
-	    }
-	    start=pos;
-	    while(pos<n && !std::isspace(static_cast<unsigned char>(input[pos])))
-	    {
-	    	++pos;
-	    }
-	    resName=input.substr(start, pos-start);
+		while(pos<n && std::isspace(static_cast<unsigned char>(input[pos])))
+		{
+			++pos;
+		}
+		if(pos>=n)
+		{
+			return false;
+		}
+		start=pos;
+		while(pos<n && !std::isspace(static_cast<unsigned char>(input[pos])))
+		{
+			++pos;
+		}
+		resName=input.substr(start, pos-start);
 
-	    while(pos<n && std::isspace(static_cast<unsigned char>(input[pos])))
-	    {
-	    	++pos;
-	    }
-	    if(pos>=n)
-	    {
-	        return false;
-	    }
-	    start=pos;
-	    while(pos<n && !std::isspace(static_cast<unsigned char>(input[pos])))
-	    {
-	    	++pos;
-	    }
-	    name=input.substr(start, pos-start);
+		while(pos<n && std::isspace(static_cast<unsigned char>(input[pos])))
+		{
+			++pos;
+		}
+		if(pos>=n)
+		{
+			return false;
+		}
+		start=pos;
+		while(pos<n && !std::isspace(static_cast<unsigned char>(input[pos])))
+		{
+			++pos;
+		}
+		name=input.substr(start, pos-start);
 
-	    while(pos<n && std::isspace(static_cast<unsigned char>(input[pos])))
-	    {
-	    	++pos;
-	    }
-	    if(pos>=n)
-	    {
-	        return false;
-	    }
-	    start=pos;
-	    while(pos<n && !std::isspace(static_cast<unsigned char>(input[pos])))
-	    {
-	    	++pos;
-	    }
-	    const std::string value_str=input.substr(start, pos-start);
-	    const char* str=&value_str[0];
-	    char* str_next=0;
-	    const double value=std::strtod(str, &str_next);
+		while(pos<n && std::isspace(static_cast<unsigned char>(input[pos])))
+		{
+			++pos;
+		}
+		if(pos>=n)
+		{
+			return false;
+		}
+		start=pos;
+		while(pos<n && !std::isspace(static_cast<unsigned char>(input[pos])))
+		{
+			++pos;
+		}
+		const std::string value_str=input.substr(start, pos-start);
+		const char* str=&value_str[0];
+		char* str_next=0;
+		const double value=std::strtod(str, &str_next);
 		if(str==str_next)
 		{
 			return false;
@@ -342,7 +346,7 @@ private:
 			radius_value=value;
 		}
 
-	    return (!(resName.empty() || name.empty() || radius_value<0.0));
+		return (!(resName.empty() || name.empty() || radius_value<0.0));
 	}
 
 	static bool set_radius_value_rule(const std::string& resName, const std::string& name, const double radius_value, std::map<Descriptor, double>& map_of_rules) noexcept
